@@ -230,7 +230,7 @@ if (have_rows("hero_section")):
 						<div class="tab-box">
 						<ul>
 							<?php
-       $i = 1;
+       $i = 3;
        foreach ($tabing_sec as $tab_sec) {
            $tabing_heading = $tab_sec["tabing_heading"]; ?>
 								<li><a href="#tab<?php echo $i; ?>" title="All"><?php echo $tabing_heading; ?></a></li>
@@ -241,7 +241,7 @@ if (have_rows("hero_section")):
 					</div>
 					<div class="protfolio-sec">
 						<?php
-      $i = 1;
+      $i = 3;
       foreach ($tabing_sec as $tab_sec) {
 
           $main_title = $tab_sec["main_title"];
