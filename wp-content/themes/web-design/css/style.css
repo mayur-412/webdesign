@@ -78,6 +78,9 @@ nav#menu{
 	line-height: 22px;
 	color: #fff;
 }
+.current_page_item a{
+	color: #ff214f;
+}
 @media(min-width: 768px){
 .mobile-menu{
 	display: none;
