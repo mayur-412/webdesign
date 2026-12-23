@@ -17,11 +17,14 @@ define( 'LOGGED_IN_SALT', getenv('LOGGED_IN_SALT') ?: 'replace-this-salt' );
 define( 'NONCE_SALT', getenv('NONCE_SALT') ?: 'replace-this-salt' );
 $table_prefix = 'wp_';
 define( 'WP_DEBUG', false );
-define( 'WP_HOME', getenv('WP_HOME') ?: 'http://localhost' );
-define( 'WP_SITEURL', getenv('WP_SITEURL') ?: WP_HOME );
-if ( ! empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) $_SERVER['HTTPS'] = 'on';
-if ( ! empty($_SERVER['HTTP_X_FORWARDED_HOST']) ) $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_X_FORWARDED_HOST'];
-if ( ! empty($_SERVER['HTTP_X_FORWARDED_PORT']) ) $_SERVER['SERVER_PORT'] = $_SERVER['HTTP_X_FORWARDED_PORT'];
-elseif ( ! empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) $_SERVER['SERVER_PORT'] = '443';
+define( 'WP_HOME', 'https://webdesign-qjvn.onrender.com' );
+define( 'WP_SITEURL', 'https://webdesign-qjvn.onrender.com' );
+
+if (
+    isset($_SERVER['HTTP_X_FORWARDED_PROTO']) &&
+    strpos($_SERVER['HTTP_X_FORWARDED_PROTO'], 'https') !== false
+) {
+    $_SERVER['HTTPS'] = 'on';
+}
 if ( ! defined( 'ABSPATH' ) ) define( 'ABSPATH', __DIR__ . '/' );
 require_once ABSPATH . 'wp-settings.php';
